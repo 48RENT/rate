@@ -222,6 +222,14 @@ export default function Page() {
 
   const [returnTimeOption, setReturnTimeOption] =
     useState("normal");
+  // วันที่ปัจจุบันตามเวลาท้องถิ่นของเครื่อง
+const today = new Date();
+
+const todayString = [
+  today.getFullYear(),
+  String(today.getMonth() + 1).padStart(2, "0"),
+  String(today.getDate()).padStart(2, "0")
+].join("-");
 
   /*
     ใช้สำหรับเลื่อนหน้าจออัตโนมัติ
@@ -520,19 +528,28 @@ export default function Page() {
             </h3>
 
             <input
-              type="date"
-              value={startDate}
-              onChange={(e) =>
-                setStartDate(
-                  e.target.value
-                )
-              }
-              style={{
-                width: "100%",
-                padding: 10,
-                marginTop: 10,
-              }}
-            />
+  type="date"
+  min={todayString}
+  value={startDate}
+  onChange={(e) => {
+    const nextStartDate = e.target.value;
+
+    setStartDate(nextStartDate);
+
+    // ถ้าวันคืนอยู่ก่อนวันรับ ให้ล้างวันคืน
+    if (
+      !nextStartDate ||
+      (endDate && endDate < nextStartDate)
+    ) {
+      setEndDate("");
+    }
+  }}
+  style={{
+    width: "100%",
+    padding: 10,
+    marginTop: 10
+  }}
+/>
 
             {/* เวลารับ */}
 
@@ -610,20 +627,23 @@ export default function Page() {
               วันคืนกล้อง
             </h3>
 
-            <input
-              type="date"
-              value={endDate}
-              onChange={(e) =>
-                setEndDate(
-                  e.target.value
-                )
-              }
-              style={{
-                width: "100%",
-                padding: 10,
-                marginTop: 10,
-              }}
-            />
+<input
+  type="date"
+  min={startDate || todayString}
+  value={endDate}
+  onChange={(e) => {
+    const nextEndDate = e.target.value;
+
+    if (nextEndDate >= (startDate || todayString)) {
+      setEndDate(nextEndDate);
+    }
+  }}
+  style={{
+    width: "100%",
+    padding: 10,
+    marginTop: 10,
+  }}
+/>
 
             {/* เวลาคืน */}
 
