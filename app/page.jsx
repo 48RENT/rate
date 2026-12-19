@@ -213,7 +213,7 @@ function formatThaiDate(dateString) {
 export default function Page() {
   const [selected, setSelected] = useState(null);
   const [selectedLens, setSelectedLens] = useState("");
-
+  const [copied, setCopied] = useState(false);
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
 
@@ -904,6 +904,37 @@ export default function Page() {
   {/* =========================
       LINE BUTTON
   ========================== */}
+
+<button
+  type="button"
+  onClick={async () => {
+    try {
+      await navigator.clipboard.writeText(lineMessage);
+      setCopied(true);
+
+      setTimeout(() => {
+        setCopied(false);
+      }, 2000);
+    } catch (error) {
+      alert("คัดลอกไม่สำเร็จ กรุณาลองใหม่อีกครั้ง");
+    }
+  }}
+  style={{
+    display: "block",
+    width: "100%",
+    marginTop: 20,
+    background: copied ? "#555" : "#eeeeee",
+    color: copied ? "#fff" : "#111",
+    padding: "15px 24px",
+    borderRadius: 12,
+    border: "none",
+    cursor: "pointer",
+    fontWeight: 700,
+    fontSize: 16
+  }}
+>
+  {copied ? "คัดลอกแล้ว ✓" : "คัดลอกสรุปสำหรับแชต PC"}
+</button>
 
            <a
             href={`https://line.me/R/oaMessage/@48rent/?${encodeURIComponent(
